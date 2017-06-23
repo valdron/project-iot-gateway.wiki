@@ -8,6 +8,14 @@ Der Datenversender arbeitet mit dem MQTT-Protokoll und implementiert dieses, um 
 # Umsetzung
 Benutzen der Queue und der Konfiguration, um Mittels MQTT Daten versenden zu können.
 
+Initialisieren des Datenversenders:
+
+[[/images/init_sender.png|alt=initsender]]
+
+Ablauf der Threadloop:
+
+[[/images/sender_threadloop.png|alt=Threadloop]]
+
 ## IG_Datenversender
 
 ```c
