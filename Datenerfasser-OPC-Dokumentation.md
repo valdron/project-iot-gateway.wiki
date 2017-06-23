@@ -5,7 +5,7 @@ Initialiseieren des Datenerfassers
 [[/images/erfasser_sequenzdiagramm.PNG|alt=Sequenzdiagramm]]
 
 
-##Datenstrukturen
+## Datenstrukturen
 
 ```C
 typedef struct{
