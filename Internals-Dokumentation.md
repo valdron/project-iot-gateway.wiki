@@ -1,6 +1,6 @@
 
 # Anforderung:
-Festlegung innerhalb des Projekts nötiger Datentypen und zugehörigen Hilfefunktionen.
+Festlegung innerhalb des Projekts nötiger Datentypen und zugehöriger Hilfsfunktionen.
 
 # Umsetzung:
 
@@ -90,7 +90,7 @@ Die Funktion liefert den Zeitstempel der sich aus time + duration ergibt.
 
 **Parameter:**
 * `time`: Der Zeitpunkt auf den addiert wird
-* `duration`: Das Interval das addiert werden soll
+* `duration`: Das Intervall das addiert werden soll
 
 **Rückgabewert:**
 addierter Zeitpunkt
@@ -102,7 +102,7 @@ addierter Zeitpunkt
 IG_Duration IG_Duration_from_ms(IG_Uint64 ms)
 IG_Duration IG_Duration_from_s(IG_Uint64 s)
 ```
-Erstellt ein Interval von einer Anzahl von (Milli-)Sekunden
+Erstellt ein Intervall von einer Anzahl von (Milli-)Sekunden
 
 **Parameter:**
 * `(m)s`: die Anzahl der (Milli-)Sekunden
@@ -124,7 +124,7 @@ Erstellt ein Datensatz aus den übergebenen Parametern. Speicher wird auf dem He
 **Parameter:**
 * `id`: Die Interne Id
 * `type`: Der Datentyp
-* `data`: der Pointer auf die Daten
+* `data`: Der Pointer auf die Daten
 * `time`: Zeitstempel
 
 **Rückgabewert:**
@@ -157,7 +157,7 @@ Pointer auf die neue Struktur
 ```c
 void IG_Data_delete_members(IG_Data * data);
 ```
-Löscht den benötigten speicher der für die gespeicherten Daten benötigt werden. Nur ausführen wenn die Daten von keiner anderen Stelle aus benutzt werden. Danach `IG_Data_delete()` aufrufen.
+Löscht den benötigten speicher der für die gespeicherten Daten benötigt wurden. Nur ausführen wenn die Daten von keiner anderen Stelle aus benutzt werden. Danach `IG_Data_delete()` aufrufen.
 
 **Parameter:**
 * `data`: Die Struktur von der die Daten gelöscht werden sollen.
@@ -168,7 +168,7 @@ Keiner
 ```c
 void IG_Data_delete(IG_Data * data);
 ```
-Löscht den benötigten speicher der Struktur (`free()`). Gibt den Speicher der für die Daten benötigt wird **NICHT** frei.
+Löscht den benötigten Speicher der Struktur (`free()`). Gibt den Speicher der für die Daten benötigt wird **NICHT** frei.
 
 **Parameter:**
 * `data`: Die Struktur die gelöscht werden soll.
@@ -180,7 +180,7 @@ Keiner
 ```c
 void * IG_Data_allocate(IG_Datatype type);
 ```
-Allokiert speicher auf dem Heap für den entsprechenden Datentyp
+Allokiert Speicher auf dem Heap für den entsprechenden Datentyp
 
 **Parameter:**
 * `type`: Der Typ für den Speicher allokiert werden soll.
