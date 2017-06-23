@@ -1,18 +1,18 @@
 # Anforderung
 Implementierung einer Möglichkeit die Konfigurationsdateien einzulesen und diese
-auf einfache weiße nutzen zu können.
+auf einfache Weiße nutzen zu können.
 
 # Lösung
 Für jedes Modul das auf eine der Konfigurationsdateien zugreifen muss werden
 eigene Funktionen erstellt, welche die zugehörigen Informationen aus der
-eingelesenen Konfigurationsdatei extrahiert und entsprechend zurückgibt.
+eingelesenen Konfigurationsdatei extrahieren und entsprechend zurückgeben.
 Zusätzlich wird für manche Module eine eigene Datenstruktur erstellt um die
 entsprechenden Daten einfacher zurückzuliefern.
 
 # Umsetzung
 Benutzen einer xml-Library um die Konfigurationsdateien einzulesen und mit
 ihnen zu arbeiten. Als Library nutzen wir libxml2. Implementierung einer
-allgemeinen Konfigurationsstruktur sowie spezifischen Funktionen für diese für
+allgemeinen Konfigurationsstruktur sowie spezifischen Funktionen für diese und für
 jedes Modul.
 
 ## IG_Config
@@ -82,7 +82,7 @@ kein Attribut auf der Node gibt wird IG_STATUS_BAD zurückgegeben und der
 Pointer wird nicht bearbeitet.
 
 **Parameter:**
-* `config`: Das Config-Struct welches benutzt erden soll
+* `config`: Das Config-Struct welches benutzt werden soll
 * `xpath`: Der Xpath-String der benutzt werden soll um die Node zu finden
 * `attr`: Der Name des Attributes von dem man den Wert benutzen will
 * `attr_res`: Ein Pointer auf den String in den der Rückgabewert geschrieben werden soll (wird neu allokiert).
@@ -149,7 +149,7 @@ Konfigurationsdatei ein und schreibt sie als Array in den Pointer auf die
 ConfigResponse.
 
 **Parameter:**
-* `config`: Das Config-Struct welches benutzt erden soll
+* `config`: Das Config-Struct welches benutzt werden soll
 * `response`: Pointer auf eine ConfigResponse in die das Ergebnis geschrieben werden soll.
 * `subid`: Die id der Subscription für die die Items gelesen werden sollen
 
@@ -167,7 +167,7 @@ geschrieben.
 Formatbeispiel: „tcp://localhost:16667“
 
 **Parameter:**
-* `config`: Das Config-Struct welches benutzt erden soll
+* `config`: Das Config-Struct welches benutzt werden soll
 * `response`: Pointer auf eine ConfigResponse in die das Ergebnis geschrieben werden soll.
 
 **Rückgabewert:**
@@ -200,7 +200,7 @@ IG_Status IG_Config_MQTT_get_topic(IG_Config * config,
 Schreibt den Topicstring in die ConfigResponse.
 
 **Parameter:**
-* `config`: Das Config-Struct welches benutzt erden soll
+* `config`: Das Config-Struct welches benutzt werden soll
 * `response`: Pointer auf eine ConfigResponse in die das Ergebnis geschrieben werden soll.
 * `id`: Interne id
 
@@ -216,7 +216,7 @@ Liest die verschiedenen Informationen für den MQTT-Clienten ein und erstellt da
 entsprechende Struct und schreibt es in die ConfigResponse
 
 **Parameter:**
-* `config`: Das Config-Struct welches benutzt erden soll
+* `config`: Das Config-Struct welches benutzt werden soll
 * `response`: Pointer auf eine ConfigResponse in die das Ergebnis geschrieben werden soll.
 
 **Rückgabewert:**
@@ -234,7 +234,7 @@ Liest die alle RuleSets aus der Config datei ein und gibt diese als array in der
 ConfigResponse zurück.
 
 **Parameter:**
-* `config`: Das Config-Struct welches benutzt erden soll
+* `config`: Das Config-Struct welches benutzt werden soll
 * `response`: Pointer auf eine ConfigResponse in die das Ergebnis geschrieben werden soll.
 
 **Rückgabewert:**
@@ -246,11 +246,11 @@ IG_Status IG_Config_Verarbeiter_get_Rules(IG_Config* conf,
                                           IG_ConfigResponse * res,
                                           IG_Uint32 inid);
 ```
-Liest die alle Rules für eine bestimmte Interne Id ein und gibt diese als Array in
+Liest alle Rules für eine bestimmte Interne Id ein und gibt diese als Array in
 der ConfigResponse zurück.
 
 **Parameter:**
-* `config`: Das Config-Struct welches benutzt erden soll
+* `config`: Das Config-Struct welches benutzt werden soll
 * `response`: Pointer auf eine ConfigResponse in die das Ergebnis geschrieben werden soll.
 * `inid`: Die interne Id für die alle Regeln gesucht werden
 
@@ -269,7 +269,7 @@ IG_Status IG_Config_Main_get_filename(IG_Config * config,
 Liest den entsprechenden dateinamen ein.
 
 **Parameter:**
-* `config`: Das Config-Struct welches benutzt erden soll
+* `config`: Das Config-Struct welches benutzt werden soll
 * `response`: Pointer auf eine ConfigResponse in die das Ergebnis geschriebenwerden soll.
 * `configtag`: der Name der XMLNode in dem der Dateiname gespeichert ist
 
