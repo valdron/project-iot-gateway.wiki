@@ -1,4 +1,4 @@
-Um einen OPC Server zu erstellen muss dieser zu beginn initialisiert bzw. Instanziiert werden. Des geschieht durch den Aufruf der Funktion:
+Um einen OPC Server zu erstellen muss dieser zu Beginn initialisiert bzw. Instanziiert werden. Dies geschieht durch den Aufruf der Funktion:
 ```c
 UA_Server_new(config);
 ```
@@ -78,16 +78,16 @@ defineObjectTypes(server);
 addRoboterarmObjectInstance(server, "Roborterarm");
 addRoboterarmTypeConstructor(server);
 ```
-Die entsprechenden Nodes dem Server hinzugefügt. Nodes sind Knotenpunkte welche Werte oder sostige Informationen halten können. Über diese Nodes wird später auf den OPC Server zugegriffen. Die Erstellung in initialisiertung der Nodes geschieht in der Roboterarmobjekt_v2.c Datei. Die Nodes liegen später in einer Baumstruktur dar und bilden ein Objekt. In unserem Fall hält der OPC Server ein Objekt mit dem Name „Roboterarm“ welches mehrere untergeordnete Nodes besitzt. Durch folgende Aufrufe wird das Objekt dem OPC Server hinzugefügt:
+Die entsprechenden Nodes dem Server hinzugefügt. Nodes sind Knotenpunkte welche Werte oder sonstige Informationen halten können. Über diese Nodes wird später auf den OPC Server zugegriffen. Die Erstellung und Initialisierung der Nodes geschieht in der Roboterarmobjekt_v2.c Datei. Die Nodes liegen später in einer Baumstruktur dar und bilden ein Objekt. In unserem Fall hält der OPC Server ein Objekt mit dem Name „Roboterarm“ welches mehrere untergeordnete Nodes besitzt. Durch folgende Aufrufe wird das Objekt dem OPC Server hinzugefügt:
 ```c
 addRoboterarmObjectInstance(server, "Roborterarm");
 addRoboterarmTypeConstructor(server);
 ```
-Hierbei Hierbei verwenden wir die von open62541 Stack vorgegebenen Funktion und haben diese leicht modifiziert. In der Funktion:
+Hierbei verwenden wir die vom open62541 Stack vorgegebenen Funktion und haben diese leicht modifiziert. In der Funktion:
 ```c
 defineObjectTypes(server);
 ```
-Wird letztendlich das eigentlich Objekt erstellt, welches später, wie schon erwähnt in einer Baustruktur vorliegt. In dieser Baumstruktur bilden die Blätter die Knotenpunkte in denen letztendlich die Werte gespeichert und abgerufen werden. Die anderen dienen zur Orientierung und Einordnung innerhalb des Objekts, wie bei einem Filesystem Ordner. Das Erstellen eines Solchen Knotens (Node) sieht folgendermaßen aus: 
+Wird letztendlich das eigentlich Objekt erstellt, welches später, wie schon erwähnt in einer Baustruktur vorliegt. In dieser Baumstruktur bilden die Blätter die Knotenpunkte in denen letztendlich die Werte gespeichert und abgerufen werden. Die Anderen dienen zur Orientierung und Einordnung innerhalb des Objekts, wie bei einem Filesystem Ordner. Das Erstellen eines solchen Knotens (Node) sieht folgendermaßen aus: 
 ```c
 UA_VariableAttributes nameAttr;
 UA_VariableAttributes_init(&nameAttr);
@@ -104,7 +104,7 @@ Bei diesem Beispiel handelt es sich um ein Blatt in der Baumstruktur. Dies erken
 ```c
 UA_NODEID_NUMERIC(0, UA_NS0ID_HASCOMPONENT).
 ```
-Des weiteren wird dem Knoten ein Attribut zugewiesen. In diesem Fall ist es der Modellname des Roboterarms:
+Des Weiteren wird dem Knoten ein Attribut zugewiesen. In diesem Fall ist es der Modellname des Roboterarms:
 ```C
 UA_VariableAttributes nameAttr;
 UA_VariableAttributes_init(&nameAttr);
@@ -112,9 +112,9 @@ nameAttr.displayName = UA_LOCALIZEDTEXT("en_US", "Modellname");
 UA_String name = UA_STRING("Robo9000");
 UA_Variant_setScalar(&nameAttr.value, &name, &UA_TYPES[UA_TYPES_STRING]);
 ```
-Dieses Attribut wird in der Darauffolgenden Funktion  UA_Server_addVariableNode(...) übergeben und Dem Server hinzugefügt.
+Dieses Attribut wird in der darauffolgenden Funktion  UA_Server_addVariableNode(...) übergeben und dem Server hinzugefügt.
 
-Nun Hat man eine OPC Server in dem sich ein Roboterarm Objekt befindet. Um nun diesen Roboterarm zu simulieren werden in der Server_v2.c Datei drei Threads gestartet welche in der Roboterarmobjekt_v2.c definiert sind. Diese generieren per Zufall Werte und speisen mit diesen den OPC Server. 
+Nun hat man einen OPC Server in dem sich ein Roboterarm Objekt befindet. Um nun diesen Roboterarm zu simulieren werden in der Server_v2.c Datei drei Threads gestartet welche in der Roboterarmobjekt_v2.c definiert sind. Diese generieren per Zufall Werte und speisen mit diesen den OPC Server. 
 ```c
 //Temperatur Threading Funktion
 void *calcCurrentTemp(void *serverPtr) {
@@ -137,7 +137,7 @@ Ein Skalar erstellt welches dann über die Funktion :
 ```c
 UA_Server_writeValue(serverPtr,*temperatureNodeId,*t_temperatureAttr)
 ```
-in den dementsprechenden Konten der Temperatur geschrieben wird.
+in den dementsprechenden Knoten der Temperatur geschrieben wird.
 
-Das Resultat daraus ist ein OPC Server der von einer Simulierten Maschine mit Werten gespeist wird und über eine bestimmte Adresse erreichbar ist. 
+Das Resultat daraus ist ein OPC Server der von einer simulierten Maschine mit Werten gespeist wird und über eine bestimmte Adresse erreichbar ist. 
 
