@@ -1,7 +1,7 @@
 # Beschreibung
-Der OPC Client, welcher sich innerhalb des IoT-Gateways befindet wird bei Start des Systems als Thread gestartet. Innerhalb des Gateways wird der OPC Client als Datenerfasser bezeichnet, da der OPC Client die Daten vom OPC Server erfasst. 
+Der OPC Client, welcher sich innerhalb des IoT-Gateways befindet wird beim Start des Systems als Thread gestartet. Innerhalb des Gateways wird der OPC Client als Datenerfasser bezeichnet, da der OPC Client die Daten vom OPC Server erfasst. 
 
-Bei Start des Systems wird die run(config_filename) aufgerufen welche in der starter.c Datei definiert ist. Dort wiederum wird das Konfigurationsfile verarbeitet und die Konfigurationen für die weiteren Threads weitergegeben. 
+Beim Start des Systems wird die run(config_filename) aufgerufen welche in der starter.c Datei definiert ist. Dort wiederum wird das Konfigurationsfile verarbeitet und die Konfigurationen für die weiteren Threads weitergegeben. 
 
 ```c
 IG_Config * erfassercfg = IG_Config_create(opccfg_filename, IG_CONFIG_OPC);
@@ -22,13 +22,13 @@ typedef struct{
     IG_Bool running;
 } IG_Datenerfasser;
 ```
-Durch den Aufruf der Funktion IG_Datenerfasser_create_nonBlocking(erfassercfg) bekommt die Struktur bzw. der Erfasser seinen Konfiguration und eine Queue zugewiesen, in die der Datenerfasser später seine erfassten Daten schreibt. Bei der Queue handelt es sich hierbei um einen „non Blocking Queue“ (siehe Dokumentation Queue). Der Thread in der Struktur ist später der Thread in dem der Loop des Datenerfasser läuft.
+Durch den Aufruf der Funktion IG_Datenerfasser_create_nonBlocking(erfassercfg) bekommt die Struktur bzw. der Erfasser seine Konfiguration und eine Queue zugewiesen, in die der Datenerfasser später seine erfassten Daten schreibt. Bei der Queue handelt es sich hierbei um eine „non Blocking Queue“ (siehe Dokumentation Queue). Der Thread in der Struktur ist später der Thread in dem die Loop des Datenerfasser läuft.
 
-Als nächstes wird die Funktion init_erfasser(erfasser) aufgerufen, wobei hier die oben erstellte IG_Datenerfasser Struktur übergeben wird. Diese Funktion ist in der datenerfasser.c definiert und initialisiert zu beginn einen OPC Client mit folgender Funktion aus dem open62541 Stack:
+Als nächstes wird die Funktion init_erfasser(erfasser) aufgerufen, wobei hier die oben erstellte IG_Datenerfasser Struktur übergeben wird. Diese Funktion ist in der datenerfasser.c definiert und initialisiert zu Beginn einen OPC Client mit folgender Funktion aus dem open62541 Stack:
 ```c
 UA_Client *client = UA_Client_new(UA_ClientConfig_standard);
 ```
-Für den OPC Client wird eine Standardkonfiguration verwendet welche vom opne62541 Stack definiert worden ist. Diese Struktur sieht folgendermaßen aus:
+Für den OPC Client wird eine Standardkonfiguration verwendet welche vom open62541 Stack definiert worden ist. Diese Struktur sieht folgendermaßen aus:
 ```c
 const UA_EXPORT UA_ClientConfig UA_ClientConfig_standard = {
     .timeout = 5000, /* 5 seconds */
@@ -44,7 +44,7 @@ const UA_EXPORT UA_ClientConfig UA_ClientConfig_standard = {
     .connectionFunc = UA_ClientConnectionTCP
 };
 ```
-Des weiteren wird die Adresse des OPC Servers aus der OPC Konfigurations XML Datei geholt, um sich mit diesem verbinden zu können:
+Des Weiteren wird die Adresse des OPC Servers aus der OPC Konfigurations XML Datei geholt, um sich mit diesem verbinden zu können:
 ```c
 IG_ConfigResponse res;
 if(IG_Config_OPC_get_conn_string(erfasser->config,&res) != 	IG_STATUS_GOOD){
@@ -63,20 +63,20 @@ retval = UA_Client_connect(client, (char*)res.data);
 
 ## Die Kommunikation zwischen Server und Client:
 
-Der OPC Server hat mehrere Knotenpunkte, welche in unserem Fall Messwerte halten. Der Client will diese Messwerte in einem bestimmten Intervall haben. Somit Abonniert er einen oder Mehrere Knotenpunkte und fragt den Server, nach dem definierten Zeitintervall nach den Abonnierten Werten. Will man mehrere Werte, allerdings in Unterschiedlichen Intervallen haben, macht der Client mehrere Abonnements auf die verschiedenen Knoten. 
+Der OPC Server hat mehrere Knotenpunkte, welche in unserem Fall Messwerte halten. Der Client will diese Messwerte in einem bestimmten Intervall haben. Somit abonniert er einen oder mehrere Knotenpunkte und fragt den Server, nach dem definierten Zeitintervall, nach den abonnierten Werten. Will man mehrere Werte, allerdings in unterschiedlichen Intervallen haben, macht der Client mehrere Abonnements auf die verschiedenen Knoten. 
 
 Parameter sind hierbei der initialisierte Client (siehe oben) und der String aus der OPC Konfigurationsdatei welcher die Adresse des OPC Servers ist.
 
-Ist das erstellen der Verbindung erfolgreich, wird eine Struktur erstellt, welche die nötigen Informationen zur Beobachtung des OPC Servers speichert.
+Ist das Erstellen der Verbindung erfolgreich, wird eine Struktur erstellt, welche die nötigen Informationen zur Beobachtung des OPC Servers speichert.
 
 
-Zu Diesen Informationen gehören die sogenannten „Monitored Items“ bzw. die Knotenpunkte die Vom Client beobachtet werden sollen und wie der Client darauf zugreifen kann. Die Informationen die für die Abonnements werden ebenfalls in dieser Struktur gespeichert.
+Zu diesen Informationen gehören die sogenannten „Monitored Items“ bzw. die Knotenpunkte die vom Client beobachtet werden sollen und die Information wie der Client darauf zugreifen kann. Die Informationen die für die Abonnements benötigt werden, werden ebenfalls in dieser Struktur gespeichert.
 Die Funktion:  
 
 ```C
 OPC_init(client, nodeStruct, erfasser);
 ```
-liest nun aus der Konfigurationsdatei was Abonniert werden muss und in welchem Zeitintervall, sprich welcher Knoten muss in welches Abonnement bzw. wie viele Abonnements muss der Client machen. Daruafhin speichert das System die Daten die nötig sind um auf den  OPC Server zuzugreifen in der  nodeStruct Struktur.
+liest nun aus der Konfigurationsdatei was abonniert werden muss und in welchem Zeitintervall, sprich welcher Knoten muss in welches Abonnement bzw. wie viele Abonnements muss der Client machen. Daraufhin speichert das System die Daten, die nötig sind um auf den  OPC Server zuzugreifen, in der  nodeStruct Struktur.
 
 Anschießend geht es an das Starten des OPC Client Threads. Dieser benötigt allerdings Informationen, welche dem Thread über folgende Struktur übergeben werden:
 ```c
@@ -93,7 +93,7 @@ if(pthread_create(&erfasser->erfasserThread, NULL, (void*) 	start_OPC_Client_thr
 
 return IG_STATUS_GOOD;
 ```
-Die Threadfunktion Des OPC Clients sieht dann folgendermaßen aus:
+Die Threadfunktion des OPC Clients sieht dann folgendermaßen aus:
 ```C
 void start_OPC_Client_thread(void * param){
     printf("Erfasser Thread started!\n");
@@ -108,9 +108,9 @@ void start_OPC_Client_thread(void * param){
     UA_Client_Subscriptions_manuallySendPublishRequest(client);
   }
 ```
-In der Loop wird lediglich ein Funktion des open62541 Stacks ausgeführt, welche die in der init_OPC(...) definierten und erstellten Abonnements abfragt und sich die dementsprechenden Werte vom OPC Server holt.
+In der Loop wird lediglich eine Funktion des open62541 Stacks ausgeführt, welche die in der init_OPC(...) definierten und erstellten Abonnements abfragt und sich die dementsprechenden Werte vom OPC Server holt.
 
-Wird ein Wert abgefragt wird die Weiterverarbeitung eingeleitet. Des geschieht über die vom  open62541 Stack vorgegebene Callback Funktion, welche eine IG_Data Struktur initialisieren soll, um diese weiter verarbeiten zu können:
+Wird ein Wert abgefragt wird die Weiterverarbeitung eingeleitet. Dies geschieht über die vom  open62541 Stack vorgegebene Callback Funktion, welche eine IG_Data Struktur initialisieren soll, um diese weiterverarbeiten zu können:
 ```c
 void response_handler(UA_UInt32 monId, UA_DataValue *value, void *newMonitoredItem) {
    
@@ -155,7 +155,7 @@ void response_handler(UA_UInt32 monId, UA_DataValue *value, void *newMonitoredIt
     IG_Queue_put(dataInfo->queue, data);
 }
 ```
-In der Callback Funktion werden nun die Empfangenen Daten verarbeitet und in Form einer IG_Data Struktur an die Queue weitergegeben. Anzumerken ist hier das über den void Pointer eine Struktur vom Typ  IG_OPC_Item ankommt welche den zu verarbeitenden Wert beschreibt (in welche Queue muss der Wert geschrieben werden, Was ist es für ein Wert,...). Diese Struktur sieht wie folgt aus:
+In der Callback Funktion werden nun die empfangenen Daten verarbeitet und in Form einer IG_Data Struktur an die Queue weitergegeben. Hierbei ist anzumerken, dass über den void Pointer eine Struktur vom Typ  IG_OPC_Item ankommt, welche den zu verarbeitenden Wert beschreibt (in welche Queue muss der Wert geschrieben werden, was ist es für ein Wert,...). Diese Struktur sieht wie folgt aus:
 ```c
 typedef struct {
     IG_UInt32   monId;
@@ -165,8 +165,8 @@ typedef struct {
     IG_Queue    *queue;
 } IG_OPC_Item;
 ```
-Nachdem all erforderlich Information entnommen wurden und die IG_Data Struktur gefüllt ist, wird diese mit der Funktion:
+Nachdem alel erforderlichen Information entnommen wurden und die IG_Data Struktur gefüllt ist, wird diese mit der Funktion:
 ```c
 IG_Queue_put(dataInfo->queue, data);
 ```
-In die Queue zu Weiterverarbeitung (Durchschnittswertberechnung mehrerer Werte des selben Typs etc.) geschrieben.
+in die Queue zur Weiterverarbeitung (Durchschnittswertberechnung mehrerer Werte des selben Typs etc.) geschrieben.
