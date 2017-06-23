@@ -1,9 +1,20 @@
 ## Kontextabrgenzung ##
 
-Bild einfügen
-Kurze Erklärung
-
+[[/images/Kontextdiagramm.png|alt=Kontextdiagramm]]
+Hier kann man die Übersicht über das System und seine Schnittstellen mit seiner Umgebung erkennen.
 ## Bausteinsicht Ebene1 ##
 
-Bild einfügen
-Kurze Erklärung und Links zu doku der einzelnen Bausteine
+[[/images/Bausteinsicht_Ebene1.png|alt=Bausteinsicht]]
+
+Diese Grafik zeigt die gröbste Auflösung der Architektur des Systems
+
+[Verarbeiter Doku|empty]
+[Datenerfasser Dokumentation|Datenerfasser-OPC-Dokumentation]
+[Internals Dokumentation|Internals-Dokumentation]
+[Datenversender Dokumentation|Datenerfasser-OPC-Dokumentation]
+[Konfiguration Dokumentation|Konfiguration-Dokumentation]
+
+### Sonstiges
+
+[OPC Interaktionen Beschreibung|Beschreibung-OPC-Interaktionen]
+[OPC Server|OPC-Server-Beschreibung]
