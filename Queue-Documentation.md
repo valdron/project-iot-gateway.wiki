@@ -47,14 +47,14 @@ struct node{
 * `data`: Verweis auf die eigentlichen Daten
 
 ## Funktionen
-Für das Arbeiten mit der IG_Queue steht folgende Funktionen zu Verfügung.
+Für das Arbeiten mit der IG_Queue stehen folgende Funktionen zu Verfügung.
 
 ### Erzeugen einer IG_Queue
 Zur Erzeugung einer IG_Queue.
 ```c
 IG_Queue * IG_Queue_new( IG_QueueType type)
 ```
-Die Funktion allokiert Speicher für ein IG_Queue Struct auf dem Heap und initialisiert diese mit NULL- und 0 Werten. Der Mutex und das Semaphore werden jedoch entsprechend wie Vorgesehen initialisiert.
+Die Funktion allokiert Speicher für ein IG_Queue Struct auf dem Heap und initialisiert diese mit NULL- und 0 Werten. Der Mutex und die Semaphore werden jedoch entsprechend wie vorgesehen initialisiert.
 
 **Parameter:**
 * `type`: Beschreibt welchen Typ die Warteschlange annehmen soll
@@ -67,7 +67,7 @@ Zum Löschen einer IG_Queue.
 ```C
 void IG_Queue_delete( IG_Queue * queue);
 ```
-Die Funktion legt den Speicher alle übrigen Element frei und zerstört sein Mutex und den Semaphor, welche jedoch jeweils wieder freigegeben werden um einen Deadlock zu vermeiden.
+Die Funktion legt den Speicher aller übrigen Element frei und zerstört sein Mutex und seine Semaphore, welche jedoch jeweils wieder freigegeben werden um einen Deadlock zu vermeiden.
 Der Pointer wird zum Schluss auf NULL gesetzt. 
 
 **Parameter:**
@@ -83,9 +83,9 @@ void IG_Queue_put( IG_Queue * queue, IG_Data * new_data);
 void IG_Queue_put_copy( IG_Queue * queue, IG_Data new_data);
 ```
 Die Funktion allokiert Speicher für ein IG_QElement und hängt diese am Ende der IG_Queue an.
-Um zu verhindern das Zweite in die selbe IG_Queue zeitgleich Daten einfügen wird der Mutex gesperrt. Nach dem Einfügen wird dieser wieder entsperrt. Der Semaphore wird beim Typ IG_QUEUE_BLOCKING inkrementiert.
+Um zu verhindern, dass Zweite in die selbe IG_Queue zeitgleich Daten einfügen wird der Mutex gesperrt. Nach dem Einfügen wird dieser wieder entsperrt. Die Semaphore wird beim Typ IG_QUEUE_BLOCKING inkrementiert.
 Bei Daten die auf dem Stack liegen kann man bequem die IG_Queue_put_copy Funktion verwenden.
-Dieser erzeugt entsprechend die Daten auf dem Heap und hängt diese an die IG_Queue an
+Diese erzeugt entsprechend die Daten auf dem Heap und hängt diese an die IG_Queue an.
 
 **Parameter:**
 * `queue`: Pointer auf die zu verwendende IG_Queue
@@ -100,7 +100,7 @@ Zum Entnehmen des vordersten Elements einer IG_Queue.
 IG_Data * IG_Queue_take( IG_Queue * queue);
 ```
 Die Funktion entnimmt das vorderste Element der Warteschlange und gibt den Pointer auf diese zurück.
-Genau wie die IG_Queue_put Funktion versuche diese ebenso die IG_Queue vor Zugriff Zweiter zu schützen. Das neue vorderste Element wird das Folge Element des entnommenen Elementes.
+Genau wie die IG_Queue_put Funktion versucht diese ebenso die IG_Queue vor dem Zugriff Zweiter zu schützen. Das neue vorderste Element wird das Folgeelement des entnommenen Elementes.
 
 **Parameter:**
 * `queue`: Pointer auf die zu verwendende IG_Queue
