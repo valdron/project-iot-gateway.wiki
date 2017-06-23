@@ -35,13 +35,13 @@ typedef struct{
 ```c
 IG_Datenversender * IG_Datenversender_create(IG_Config * config);
 ```
-Die Funktion sucht nach der Configuration mit dem Namen im Parameter und liest diese ein. 
+Die Funktion sucht nach der Konfiguration mit dem Namen im Parameter und liest diese ein. 
 
 **Parameter:**
 * `config`: Beschreibt welche Art von Config eingelesen werden soll.
 
 **Rückgabewert:**
-Gibt einen Pointer auf die auf dem Heap erstellte Datenstruktur zrück
+Gibt einen Pointer auf die auf dem Heap erstellte Datenstruktur zurück
 
 ### Löschen von IG_Datenversender
 ```C
@@ -73,10 +73,10 @@ Es wird der Status zurückgegeben ob alles richtig funktioniert hat.
 ```c
 void* doSomeThing(void *arg);
 ```
-Stellt die Callback-Funktion für den Thread, bei seiner Erstellung dar. Gibt einen void-Pointer zurück. Im Zusammenhang dazu wird ein Struct verwendet, welches als Zusatz zum IG_Datenversender-Struct noch das MQTT-Stack-Struct als Pointer bereitstellt. Diese dosomething-Funktion ist der Kern der noch folgenden init_versender-Funktion. In Ihr wird dann tatsächlich die Nachricht auf einem Topic gepublished und die zuvor Dokumentierten Funktionen verwendet
+Stellt die Callback-Funktion für den Thread bei seiner Erstellung dar. Gibt einen void-Pointer zurück. Im Zusammenhang dazu wird ein Struct verwendet, welches als Zusatz zum IG_Datenversender-Struct noch das MQTT-Stack-Struct als Pointer bereitstellt. Diese dosomething-Funktion ist der Kern der noch folgenden init_versender-Funktion. In ihr wird dann tatsächlich die Nachricht auf einem Topic gepublished und die zuvor dokumentierten Funktionen verwendet
 
 **Parameter:**
-* `arg`: void-Pointer der benutzt wird, um die Thread-Paramater verwenden zu können
+* `arg`: void-Pointer der benutzt wird, um die Thread-Parameter verwenden zu können
 
 **Rückgabewert:**
 Es wird ein void-Pointer zurückgegeben.
@@ -121,13 +121,13 @@ typedef struct{
 ```C
 IG_Mqtt * IG_Mqtt_create();
 ```
-Die Funktion stellt den Mqtt-Stack als Struct bereit und gibt diesen zurück, um damit den Clienten zu erstellen und um sich auf ihm zu verbinden. 
+Die Funktion stellt den Mqtt-Stack als Struct bereit und gibt diesen zurück, um damit den Clienten zu erstellen und um sich auf ihn zu verbinden. 
 
 **Parameter:**
 Keiner
 
 **Rückgabewert:**
-Gibt einen Pointer auf die auf dem Heap erstellte Datenstruktur zrück
+Gibt einen Pointer auf die auf dem Heap erstellte Datenstruktur zurück
 
 ### Publishen der Nachricht 
 ```C
