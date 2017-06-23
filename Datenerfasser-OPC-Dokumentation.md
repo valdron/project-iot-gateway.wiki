@@ -1,6 +1,6 @@
 ## Übersicht
 
-Initialiseieren des Datenerfassers
+Initialisieren des Datenerfassers
 
 [[/images/erfasser_sequenzdiagramm.PNG|alt=Sequenzdiagramm]]
 
@@ -40,7 +40,7 @@ typedef struct{
 }IG_OPC_Nodes;
 ```
 * `anzahlSub`: Anzahl der Subscriptions
-* `Subscriptions`: Hält ein Array welches alles Su
+* `Subscriptions`: Hält ein Array welches alle Subscriptions enthält
 * `AnzahlItemsArray`: Hält ein Array welches Integers enthält. Diese beschreiben die Anzahl der Items in der jeweiligen Subscription.
 * `ItemArray`: Ein zweidimensionales Array welche die nötigen Informationen zu jedem Item hält.
 
@@ -84,7 +84,8 @@ Keiner
 ```c
 IG_Datenerfasser * IG_Datenerfasser_create_nonBlocking(IG_Config * config)
 ```
-Erstellt einen IG_Datenerfasser welcher eine IG_Queue von Typ nonBlocking zugewiesen bekommt. Der Datererfasser an sich mit der Konfiguration initialisiert welche er Funktion übergeben wird.
+Erstellt einen IG_Datenerfasser welcher eine IG_Queue vom Typ nonBlocking zugewiesen bekommt. Der Datenerfasser an sich 
+wird mit der Konfiguration initialisiert welche der Funktion übergeben wird.
 
 **Parameter:**
 * `config` = IG_Config
@@ -96,7 +97,7 @@ Eine Referenz auf einen IG_Datenerfasser
 ```c
 void IG_Datenerfasser_delete(IG_Datenerfasser * erfasser);
 ```
-Gibt denn allokierten Speicher des Datenerfasser wieder frei. Dazu muss der Datenerfasser selber der Funktion übergeben werden.
+Gibt den allokierten Speicher des Datenerfasser wieder frei. Dazu muss der Datenerfasser selber der Funktion übergeben werden.
 
 **Parameter:**
 * `erfasser` = IG_Datenerfasser
