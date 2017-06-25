@@ -23,9 +23,9 @@ typedef struct{
 * `th_loop`: Deskriptor für den PThread
 * `running`: Variable zur Steuerung der Arbeitsschleife
 
-Die Struct IG_Config, IG_Datenversender, IG_Datenerfasser werden in anderen Kapiteln beschrieben.
+Die Struct's IG_Config, IG_Datenversender, IG_Datenerfasser werden in anderen Kapiteln beschrieben.
 
-Die Konfiguration wird beim Initialisieren des Verarbeiters ausgeführt. 
+Die Konfiguration wird beim Initialisieren des Verarbeiters eingelesen. 
 Diese erzeugt Regeln für gewissen eingehende Daten. Bezeichnet werden diese Regeln als IG_Rule. Diese sind Struct's und haben folgende Felder:
 ```c
 typedef struct __IG_Rule IG_Rule;
