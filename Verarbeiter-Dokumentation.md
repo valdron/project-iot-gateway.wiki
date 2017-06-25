@@ -56,3 +56,201 @@ typedef struct{
 	IG_Rule * rules;    // pointer to an array of rules	
 } IG_Input_RuleSet;
 ```
+Ein IG_Rule kann im Moment folgende IG_RuleTyp haben:
+```c
+typedef enum{
+	IG_RULE_TRANSMIT,
+	IG_RULE_AVG,
+	IG_RULE_MAX,
+	IG_RULE_MIN
+} IG_RuleType;
+```
+Für den Thread der Parallel arbeiten soll um die Daten zu verarbeiten wird folgendes Struct verwendet.
+Dieser enthält wichtige Parameter für den Thread.
+```c
+typedef struct{
+	IG_Verarbeiter * verarbeiter;
+	IG_UInt32 ruleSetSize;
+	IG_Input_RuleSet* ruleSetArray;
+} IG_WorkLoopArgs;
+```
+## Funktionen
+Für das Arbeiten mit dem Verarbeiter stehen folgende Funktionen zur Verfügung
+### Erzeugen eines Verarbeiters
+Zum Erzeugen eines Verarbeiters
+```c
+IG_Verarbeiter * IG_Verarbeiter_create(IG_Config * config, IG_Datenversender * sender, IG_Datenerfasser * erfasser)
+```
+Die Funktion allokiert entsprechend Speicher für den Verarbeiter und weist entsprechend die Konfiguration, Sender und 
+Erfasser diesem zu.
+
+**Parameter:**
+* `config`	=	Pointer auf die IG_Config des Verarbeiters
+* `sender`	=	Pointer auf den IG_Datenversender, an den die Daten weitergegeben werden
+* `erfasser`	= 	Pointer auf den IG_Datenerfasser, der dem Verarbeiter Daten liefert
+
+**Rückgabewert:**
+Pointer auf ein IG_Verarbeiter Struct.
+
+***
+
+### Initialisieren eines Verarbeiters
+Initialisierung und Starten eines Verarbeiters.
+```c
+IG_Status  IG_Verarbeiter_init (IG_Verarbeiter * verarbeiter)
+```
+Die Funktion liest aus einer Konfiguration die vorhandenen Regeln und erzeugt entsprechend die IG_Rule’s und IG_Input_RuleSet‘s für den Verarbeiter. Anschließend wird der Verarbeiter gestartet.
+
+**Parameter:**
+* `verarbeiter`	= 	Pointer auf den zu initialisierenden und startenden Verarbeiter.
+
+**Rückgabewert:**
+Status ob alles korrekt verlaufen ist.
+
+***
+
+### Initialisieren der Regeln
+Initialisierung der Regeln eines Verarbeiters.
+```c
+void IG_Verarbeiter_initFunktionen(IG_Input_RuleSet * ruleSetArray, IG_UInt32 ruleSetSize) 
+```
+Die Funktion geht durch alle Regeln aller Regelmengen durch und weist entsprechend die Regelfunktion an die Regel zu. 
+
+**Parameter:**
+* `ruleSetArray`= 	Pointer auf den zu initialisierenden Regeln
+* `ruleSetSize`	=	Anzahl der Regelmengen
+
+**Rückgabewert:**
+Keiner
+
+***
+
+### Löschen eines Verarbeiters
+Zum Erzeugen eines Verarbeiters
+```c
+void IG_Verarbeiter_delete (IG_Verarbeiter * verarbeiter)
+```
+Die Funktion löscht einen Verarbeiter und gibt dessen Speicher frei.
+
+**Parameter:**
+* `verarbeiter`	= 	Pointer auf den zu löschenden Verarbeiter
+
+**Rückgabewert:**
+Keiner
+
+***
+
+### Stoppen eines Verarbeiters
+Zum Planmäßigen Stoppen eines Verarbeiters
+```c
+void IG_Verarbeiter_stop (IG_Verarbeiter * verarbeiter)
+```
+Die Funktion meldet dem Verarbeiter zu stoppen und wartet dann bis dieser gestoppt ist.
+
+**Parameter:**
+* `verarbeiter`	= 	Pointer auf den zu löschenden Verarbeiter
+
+**Rückgabewert:**
+Keiner
+
+***
+
+### Anwenden von Regelmengen
+Zum Anwenden eines IG_InputRuleSets auf einen Datensatz vom Erfasser.
+```c
+void IG_Verarbeiter_applyRules(IG_Data * data, IG_InputRuleSet * ruleSetArray, IG_UInt32 ruleSetSize)
+```
+Die Funktion sucht anhand der Input-ID der Daten die entsprechende Regelmenge und wendet mit Hilfe der IG_Verarbeiter_applyRule diese an die Daten an.
+
+**Parameter:*
+* `data`	= 	Pointer auf die Daten
+* `ruleSetArray`=	Pointer auf den Array der Regelmengen
+* `ruleSetSize`	=	Anzahl der Regelmengen
+
+**Rückgabewert:**
+Keiner
+
+***
+
+### Anwenden von Regeln
+Zum Anwenden von IG_Rule‘s auf einen Datensatz vom Erfasser.
+```c
+void IG_Verarbeiter_applyRule(IG_Data * data, IG_ * ruleSet)
+```
+Die Funktion wendet eine Regelmenge auf einen Datensatz an.
+
+**Parameter:**
+* `data`	= 	Pointer auf die Daten
+* `ruleSet`	=	Pointer auf die Regelmenge
+
+**Rückgabewert:**
+Keiner
+
+***
+
+### Überprüfung der Sendeintervalle
+Zum Überwachen der Deadline’s innerhalb der Regeln 
+```c
+void IG_Verarbeiter_checkIntervals(IG_Input_RuleSet * ruleSetArray, UInt32 ruleSetSize, IG_Queue * queue)
+```
+Die Funktion überprüft ob ein Datensatz der Regeln fällig zum Senden ist.
+Bei überzogener Deadline wird ein IG_Data erzeugt und mit entsprechenden Wert versehen an den Versender geschickt.
+Versendet werden die Daten noch im JSON Format.
+
+**Parameter:**
+* `ruleSetArray`= 	Pointer auf das Array mit den Regelmengen
+* `ruleSetSize`	=	Anzahl der Regelmengen im Array
+* `queue`	=	Pointer auf die IG_Queue des Versenders.
+
+**Rückgabewert:**
+Keiner
+
+***
+
+### Anwenden von Regeln
+Zum Anwenden von IG_Rule‘s auf einen Datensatz vom Erfasser.
+```c
+void IG_Verarbeiter_applyRule(IG_Data * data, IG_ * ruleSet)
+```
+Die Funktion wendet eine Regelmenge auf einen Datensatz an.
+
+**Parameter:**
+* `data`	= 	Pointer auf die Daten
+* `ruleSet`	=	Pointer auf die Regelmenge
+
+**Rückgabewert+e:**
+Keiner
+
+***
+
+### Kodierung der Daten in das JSON Format
+Umwandeln der Daten in das JSON Format
+```c
+IG_Char*	IG_Verarbeiter_encodeToJSON(IG_Data * data) 
+```
+Die Funktion wandelt Daten in einen JSON String um. 
+
+**Parameter:**
+* `data`	= 	Pointer auf Daten die ins JSON Format umgewandelt werden.
+
+**Rückgabewert:**
+Pointer auf ein IG_Char Array welches den JSON String beinhaltet.
+
+**
+
+### Arbeitsschleife des Verarbeiters
+Die Arbeitsschleife die beim Start des Verarbeiters ausgeführt wird.
+```c
+void * IG_Workloop (void * argument)
+```
+Die Funktion beinhaltet die Endlosschleife für den Verarbeiter. Diese holt sich ständig Daten aus der Queue des Erfassers und wendet die Regeln an dieser an.
+Im Anschluss wird überprüft ob irgendwelche Regeln senden müssen.
+
+**Parameter:**
+* `verarbeiter`	= 	Pointer auf den zu initialisierenden und startenden Verarbeiter.
+
+**Rückgabewert:**
+Keiner
+
+
+
