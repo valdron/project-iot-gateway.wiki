@@ -236,7 +236,7 @@ Die Funktion wandelt Daten in einen JSON String um.
 **Rückgabewert:**
 Pointer auf ein IG_Char Array welches den JSON String beinhaltet.
 
-**
+***
 
 ### Arbeitsschleife des Verarbeiters
 Die Arbeitsschleife die beim Start des Verarbeiters ausgeführt wird.
