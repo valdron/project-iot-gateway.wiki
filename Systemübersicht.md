@@ -18,3 +18,5 @@ Diese Grafik zeigt die gröbste Auflösung der Architektur des Systems
 
 * [[OPC Interaktionen Beschreibung|Beschreibung-OPC-Interaktionen]]
 * [[OPC Server|OPC-Server-Beschreibung]]
+* [[Building on Linux|Building on Linux]]
+* [[Beispiele ausführen|Beispiele ausführen]]
