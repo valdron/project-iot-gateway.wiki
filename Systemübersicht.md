@@ -8,7 +8,7 @@ Hier kann man die Übersicht über das System und seine Schnittstellen mit seine
 
 Diese Grafik zeigt die gröbste Auflösung der Architektur des Systems
 
-* [[Verarbeiter Doku|empty]]
+* [[Verarbeiter Doku|Verarbeiter Dokumentation]]
 * [[Datenerfasser Dokumentation|Datenerfasser-OPC-Dokumentation]]
 * [[Internals Dokumentation|Internals-Dokumentation]]
 * [[Datenversender Dokumentation|Datenerfasser-OPC-Dokumentation]]
