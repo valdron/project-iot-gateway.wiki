@@ -1,6 +1,6 @@
 # Anforderung
 Es soll ermöglicht werden zu entscheiden in welchen Abständen gewissen Daten vom Gateway abgeschickt werden.
-Zudem soll das Gateway Vorort Kennzahlen bestimmen, damit mögliche Empfänger der Daten dies selber zu erledigen haben.
+Zudem soll das Gateway Vorort Kennzahlen bestimmen, damit mögliche Empfänger der Daten dies selber nicht zu erledigen haben.
 # Lösung
 Ein Baustein der Anhand einer Konfigurationsdatei bestimmt in welchen Intervallen Daten weitergeleitet werden und was für Kennzahlen bestimmt werden.
 Die zu verarbeitenden Daten werden dabei aus unserer eigenen Queue geholt. Wir haben uns bewusst für eine Queue entschieden und gegen eine Datenbank oder Ähnliches. Dadurch soll unser System auch auf embedded devices mit wenig Speicher lauffähig und performant sein. Zum Beispiel ist das vom Router (IRF2000 Serie von ads-Tec) verwendete Speichermedium nicht ausgelegt für viele Lese- und Schreibzugriffe. 
